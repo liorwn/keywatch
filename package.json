@@ -1,0 +1,24 @@
+{
+  "name": "keywatch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted watch for leaked AI API keys: alerts on spend and use that you did not make.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test --experimental-sqlite test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "migrate": "wrangler d1 migrations apply keywatch --remote",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --test-scheduled"
+  },
+  "dependencies": {
+    "postal-mime": "^2.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260101.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.0.0"
+  }
+}

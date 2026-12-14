@@ -1,0 +1,20 @@
+# Copy to wrangler.toml and fill in database_id (from `wrangler d1 create keywatch`).
+name = "keywatch"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[triggers]
+crons = ["7 * * * *"]   # each hour, at minute 7
+
+[[d1_databases]]
+binding = "DB"
+database_name = "keywatch"
+database_id = "REPLACE_ME"
+migrations_dir = "migrations"
+
+# Secrets (set with `wrangler secret put NAME`), all optional:
+#   vendor secrets: see the Vendors table in README.md
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+#   SLACK_WEBHOOK_URL
+#   ALERT_WEBHOOK_URL
+#   LEDGER_URL, LEDGER_TOKEN    your own usage ledger (see README)
